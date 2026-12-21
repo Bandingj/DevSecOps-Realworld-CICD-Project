@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: reddit-clone
-        image: awanmbandi/reddit:latest
+        image: ghcr.io/bandingj/devsecops-realworld-cicd-project:latest
         ports:
         - containerPort: 3000
 

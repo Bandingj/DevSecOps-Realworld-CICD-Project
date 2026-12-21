@@ -18,10 +18,7 @@ wget https://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.r
 sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 yum install -y apache-maven
 
-## Configure MAVEN_HOME and PATH Environment Variables
-rm .bash_profile
-wget https://raw.githubusercontent.com/awanmbandi/realworld-cicd-pipeline-project/jenkins-master-client-config/.bash_profile
-source .bash_profile
+## Verify the Maven package installation
 mvn -v
 
 ## Installing Git

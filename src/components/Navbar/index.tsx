@@ -1,18 +1,14 @@
 import React from "react";
-import { Box, Flex, Image } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import { User } from "firebase/auth";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { useSetRecoilState } from "recoil";
-import {
-  defaultMenuItem,
-  directoryMenuState,
-} from "../../atoms/directoryMenuAtom";
+import { defaultMenuItem } from "../../atoms/directoryMenuAtom";
 import { auth } from "../../firebase/clientApp";
 import Directory from "./Directory";
 import RightContent from "./RightContent";
 import SearchInput from "./SearchInput";
-import router from "next/router";
 import useDirectory from "../../hooks/useDirectory";
+import { project } from "../../project";
 
 const Navbar: React.FC = () => {
   const [user] = useAuthState(auth);
@@ -28,18 +24,20 @@ const Navbar: React.FC = () => {
       justifyContent={{ md: "space-between" }}
     >
       <Flex
+        as="button"
+        type="button"
+        aria-label={`${project.title} home`}
         align="center"
-        width={{ base: "40px", md: "auto" }}
-        mr={{ base: 0, md: 2 }}
-        cursor="pointer"
+        flexShrink={0}
+        mr={{ base: 1, md: 3 }}
         onClick={() => onSelectMenuItem(defaultMenuItem)}
       >
-        <Image src="/images/redditFace.svg" height="30px" />
-        <Image
-          display={{ base: "none", md: "unset" }}
-          src="/images/redditText.svg"
-          height="46px"
-        />
+        <Box bg="blue.700" color="white" borderRadius="md" px={2} py={1} fontSize="sm" fontWeight="bold" aria-hidden="true">
+          BJ
+        </Box>
+        <Text display={{ base: "none", lg: "block" }} ml={2} fontWeight="bold">
+          {project.title}
+        </Text>
       </Flex>
       {user && <Directory />}
       <SearchInput user={user as User} />

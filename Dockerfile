@@ -1,8 +1,10 @@
 FROM node:19-alpine3.15
 
-WORKDIR /reddit-clone
+LABEL org.opencontainers.image.source="https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project"
 
-COPY . /reddit-clone
+WORKDIR /app
+
+COPY . .
 RUN npm install 
 
 EXPOSE 3000

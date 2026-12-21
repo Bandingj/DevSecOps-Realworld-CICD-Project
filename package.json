@@ -1,7 +1,12 @@
 {
-  "name": "reddit-clone-yt",
+  "name": "bandingj-devsecops-realworld-cicd-project",
   "version": "0.1.0",
   "private": true,
+  "author": "Banding Drammeh Jawara",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

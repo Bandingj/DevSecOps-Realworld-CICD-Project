@@ -1,6 +1,7 @@
 import React from "react";
 import { Flex, Icon, Text, Stack, Button } from "@chakra-ui/react";
 import { GiCheckedShield } from "react-icons/gi";
+import { project } from "../../project";
 
 const Premium: React.FC = () => {
   return (
@@ -8,7 +9,6 @@ const Premium: React.FC = () => {
       direction="column"
       bg="white"
       borderRadius={4}
-      cursor="pointer"
       p="12px"
       border="1px solid"
       borderColor="gray.300"
@@ -16,12 +16,12 @@ const Premium: React.FC = () => {
       <Flex mb={2}>
         <Icon as={GiCheckedShield} fontSize={26} color="brand.100" mt={2} />
         <Stack spacing={1} fontSize="9pt" pl={2}>
-          <Text fontWeight={600}>Reddit Premium</Text>
-          <Text>The best Reddit experience, with monthly Coins</Text>
+          <Text fontWeight={600}>About this demo</Text>
+          <Text>A DevSecOps community app maintained by {project.owner}.</Text>
         </Stack>
       </Flex>
-      <Button height="30px" bg="brand.100">
-        Try Now
+      <Button as="a" href={project.repository} target="_blank" rel="noopener noreferrer" height="30px" bg="brand.100">
+        View the project
       </Button>
     </Flex>
   );
