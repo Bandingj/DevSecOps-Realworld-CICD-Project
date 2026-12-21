@@ -31,8 +31,8 @@ pipeline{
         stage("Sonarqube Analysis "){
             steps{
                 withSonarQubeEnv('Sonar-Server') {
-                    sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=bandingj-devsecops-realworld-cicd-project \
-                    -Dsonar.projectKey=bandingj-devsecops-realworld-cicd-project '''
+                    sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=NodeJS-WebApp-Project \
+                    -Dsonar.projectKey=NodeJS-WebApp-Project '''
                 }
             }
         }

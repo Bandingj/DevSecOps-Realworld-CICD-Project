@@ -1,12 +1,34 @@
-# Configuration examples
+# Reddit Clone App on Kubernetes with Ingress
+This project demonstrates how to deploy a Reddit clone app on Kubernetes with Ingress and expose it to the world using Minikube as the cluster.
 
-These are alternate configurations for [Banding Drammeh Jawara’s DevSecOps project](../README.md).
+## Prerequisites
+Before you begin, you should have the following tools installed on your local machine: 
 
-- [Application Jenkins pipeline example](Jenkinsfile)
-- [Standalone build and container pipeline](application-jenkinsfile/first-jenkinsfile)
-- [EKS provisioning pipeline](terraform-jenkinsfile/terraform-eks-jenkinsfile)
-- [Jenkins, Maven, and Git host setup](jenkins-maven-git-install.sh)
-- [EC2 User Data script](../installations.sh)
-- [Test and production manifests](../deploy-configs/)
+- Docker
+- Kubeatm master and worker node
+- kubectl
+- Git
 
-Clone the project from [Bandingj/DevSecOps-Realworld-CICD-Project](https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project). Configure a Firebase project, registry credentials, and an owned Kubernetes environment before using the deployment examples.
+You can install Prerequisites by doing this steps. [click here & complete all steps one by one]().
+
+
+## Installation
+Follow these steps to install and run the Reddit clone app on your local machine:
+
+1) Clone this repository to your local machine: `git clone https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project.git`
+2) Navigate to the project directory: `cd DevSecOps-Realworld-CICD-Project`
+3) Build the Docker image for the Reddit clone app: `docker build -t reddit-clone-app .`
+4) Deploy the app to Kubernetes: `kubectl apply -f deployment.yaml`
+1) Deploy the Service for deployment to Kubernetes: `kubectl apply -f service.yaml`
+5) Enable Ingress by using Command: `minikube addons enable ingress`
+6) Expose the app as a Kubernetes service: `kubectl expose deployment reddit-deployment --type=NodePort --port=5000`
+7) Create an Ingress resource: `kubectl apply -f ingress.yaml`
+
+
+## Test Ingress DNS for the app:
+
+
+## Contributing
+If you'd like to contribute to this project, please open an issue or submit a pull request.
+
+

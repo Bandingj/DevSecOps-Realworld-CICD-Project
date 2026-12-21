@@ -15,7 +15,6 @@ function MyApp({ Component, pageProps }: AppProps) {
         <Head>
           <title>{project.title}</title>
           <meta name="author" content={project.owner} />
-          <link rel="icon" href="/banding-icon.png" type="image/png" />
         </Head>
         <Layout>
           <Component {...pageProps} />
