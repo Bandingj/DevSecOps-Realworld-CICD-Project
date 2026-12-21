@@ -1,4 +1,6 @@
 # DevSecOps CI/CD Pipeline Project Automation Arch
+
+Maintained by [Banding Drammeh Jawara](https://github.com/Bandingj). [Project repository](https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project).
 ![ProjectArch](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/DevSecOps-Project-Archas.png)
 
 ## Continuous Observability (Monitoring & Logging) Arch
@@ -27,12 +29,14 @@
 - [Slack](https://slack.com/) Slack is a communication platform designed for collaboration which can be leveraged to build and develop a very robust DevOps culture. Will be used for Continuous feedback loop.
 
 # Jenkins Complete CI/CD Pipeline Project Runbook
-1) Create a GitHub Repository with the name `DevSecOps-Realworld-CICD-Project` and push the code in this branch *(dev-sec-ops-cicd-pipeline-project-one)* to your remote repository (your newly created repository). 
-    - Go to GitHub: https://github.com
+
+Before building the application, copy [`.env.example`](.env.example) to `.env.local` and supply the web app settings from your own Firebase project.
+1) Create a GitHub Repository with the name `DevSecOps-Realworld-CICD-Project` and push the code in this branch *(main)* to your remote repository (your newly created repository).
+    - Go to the project repository: https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project
     - Login to `Your GitHub Account`
     - Create a Repository called `DevSecOps-Realworld-CICD-Project`
     - Clone the Repository in the `Repository` directory/folder on your `local machine`
-    - Download the code in in this repository `"dev-sec-ops-cicd-pipeline-project-one branch"`: https://github.com/awanmbandi/realworld-microservice-project.git
+    - Download the code in in this repository `"main branch"`: https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project.git
     - `Unzip` the `code/zipped file`
     - `Copy` and `Paste` everything `from the zipped file` into the `repository you cloned` in your local
     - Open your `Terminal`
@@ -74,7 +78,7 @@
         - What we actually need: `8080`, `9000` and `22` to `0.0.0.0/0`
     - Storage: Increase to `50 GB`
     - IAM instance profile: Select the `AWS-EC2FullAccess-Role`
-    - User data (Copy the following user data): https://github.com/awanmbandi/realworld-microservice-project/blob/dev-sec-ops-cicd-pipeline-project-one/installations.sh
+    - User data (Copy the following user data): [installations.sh](installations.sh)
     - Launch Instance
 
 #### ⚠️ NOTE:ALERT ⚠️
@@ -148,10 +152,10 @@ docker volume inspect volume sonarqube-volume
 - Run the following commands to deploy the `EKS Cluster` in the `Jenkins-CI`
 ```bash
 # Clone your project reporisoty
-git clone https://github.com/awanmbandi/realworld-microservice-project.git
+git clone https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project.git
 
 # cd and checkout into the DevSecOps project branch
-cd realworld-microservice-project && git checkout dev-sec-ops-cicd-pipeline-project-one
+cd DevSecOps-Realworld-CICD-Project && git checkout main
 cd eks-terraform
 
 # Deploy EKS Environment
@@ -267,7 +271,7 @@ terraform apply --auto-approve
       - Install directory: provide `/usr/bin/`
       ![SonarQubeScanner!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/ASFADAD.png)
 
-4)  #### Credentials setup(SonarQube, Slack, DockerHub, Kubernetes and ZAP):
+4)  #### Credentials setup(SonarQube, Slack, GitHub Container Registry, Kubernetes, and optional staging checks):
     - Click on `Manage Jenkins` 
       - Click on `Credentials` 
       - Click on `Jenkins - System`
@@ -285,7 +289,7 @@ terraform apply --auto-approve
               - Click on `Manually`
                 - Project display name: `NodeJS-WebApp-Project`
                 - Display key: `NodeJS-WebApp-Project`
-                - Main branch name: `dev-sec-ops-cicd-pipeline-project-one` 
+                - Main branch name: `main`
               - Click on `Set Up`
                 - Click on `Locally` 
                 - Token Name ``NodeJS-WebApp-SonarQube-Token``
@@ -335,24 +339,19 @@ terraform apply --auto-approve
               - Description: `Slack-Credential`
               - Click on `Create`  
 
-      3)  ##### DockerHub Credential (Username and Password)
-          - ###### Login to Your DockerHub Account (You can CREATE one if you Don't have an Account)
-              - Access DockerHub at: https://hub.docker.com/
-              - Provide Username: `YOUR USERNAME`
-              - Provide Username: `YOUR PASSWORD`
-              - Click on `Sign In` or `Sign Up`    
-                - **NOTE:** *If you have an account `Sign in` If not `Sign up`*
-
-          - ###### DockerHub Credential (Username and Password)
-	          - Click on ``Add Credentials``
-                - Click on `Jenkins System`
-                - Click `Global credentials (unrestricted)`
-	          - Kind: Username with password                  
-	          - Username: ``YOUR USERNAME``
-	          - Password: ``YOUR PASSWORD``
-	          - ID: ``DockerHub-Credential``
-	          - Description: `DockerHub-Credential`
-	          - Click on `Create`   
+      3)  ##### GitHub Container Registry Credential (Username and token)
+          - ###### Prepare the GitHub package publishing credential
+              - Use your own GitHub account and a token authorized to publish the container package.
+              - The pipeline image is `ghcr.io/bandingj/devsecops-realworld-cicd-project:latest`.
+          - ###### Add the credential in Jenkins
+              - Click on `Add Credentials`.
+              - Click on `Jenkins System`, then `Global credentials`.
+              - Kind: Username with password
+              - Username: `Bandingj`
+              - Password: your GitHub Packages token
+              - ID: `GitHub-Container-Registry`
+              - Description: `GitHub-Container-Registry`
+              - Click on `Create`.
 
       4)  ##### Kubernetes Cluster Credential (kubeconfig)
         - ###### Start By Increasing The `EBS Volume Size` of Your Kubernetes Cluster Worker Nodes
@@ -384,23 +383,12 @@ terraform apply --auto-approve
             - Description: `Kubernetes-Credential`
             - Click on `Create`   
       
-      5) ##### Create the ZAP Dynamic Application Security Testing Server Credential
-         - ###### Start by Copy the `EC2 SSH Private Key File Content` of your `Jenkins-CI` Server
-            - Open your `GitBash Terminal` or `MacOS Terminal` 
-            - Navigate to the Location where your `Jenkins-CI` Server SSH Key is Stored *(Usually in **Downloads**)*
-            - Run the Command `cat YOUR_SSH_KEY_FILE_NAME.pem`
-            - COPY the KEY content and Navigate back to Jenkins to store it...
-        
-         - ###### Create The ZAP Server SSH Key Credential in Jenkins
-            - Navigate to the `Jenkins Global Credential Dash`
-            - Click on `Create Credentials`
-            - Scope: Select `Global......`
-            - ID and Description: `OWASP-Zap-Credential`
-            - Username: `ubuntu`
-            - Private key: Select
-              - Key: Click on `Add`
-              - Key: `Paste The Private Key Content You Copied`
-            - Click on `Create`
+      5) ##### Optional staging test credential
+          - Choose a staging environment that you own or have explicit permission to test. The copied addresses have been removed from this project’s Jenkinsfile.
+          - If your staging setup requires SSH, open `Manage Jenkins → Credentials` and choose the credential store for that job.
+          - Add an `SSH Username with private key` credential for the staging account. Give it a descriptive ID and use the key approved for that environment.
+          - Save the credential in Jenkins. This is a separate setup step for your own staging host.
+
         ![KubeCredential!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/afdafdsfgfg.png)
 
 ### SonarQube Configuration
@@ -565,12 +553,10 @@ kubectl get svc -n monitoring
 
 ### Pipeline creation (Make Sure To Make The Following Updates First)
 - UPDATE YOUR ``Jenkinsfile``
-- Update your `OWASP Zap Server IP (Which is Jenkins IP)` in the `Jenkinsfile` on `Line 87`
-- Update the `EKS Worker Node IP` with yours in the `Jenkinsfile` on `Line 87`
 - Update your `Slack Channel Name` in the `Jenkinsfile` on `Line 104`
 - Update `SonarQube projectName` in your `Jenkinsfile` On `Line 34`
 - Update the `SonarQube projectKey` in your `Jenkinsfile` On `Line 35`
-- Update the `DockerHub username` in the `Jenkinsfile` on `Line 62`, `Line 63` and `Line 70` provide Yours
+- Confirm the `GitHub-Container-Registry` credential and the `ghcr.io/bandingj/devsecops-realworld-cicd-project:latest` image in the `Jenkinsfile`.
     
     - Log into Jenkins: http://Jenkins-Public-IP:8080/
     - Click on `New Item`
@@ -582,9 +568,9 @@ kubectl get svc -n monitoring
     - Pipeline Definition: Select `Pipeline script from SCM`
       - SCM: `Git`
       - Repositories
-        - Repository URL: `Provide Your Project Repo Git URL` (the one you created in the initial phase)
+        - Repository URL: `https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project.git`
         - Credentials: `none` *since the repository is public*
-        - Branch Specifier (blank for 'any'): ``*/dev-sec-ops-cicd-pipeline-project-one``
+        - Branch Specifier (blank for 'any'): ``*/main``
         - Script Path: ``Jenkinsfile``
     - Click on `SAVE`
     - Click on `Build Now` to *TEST Pipeline* 

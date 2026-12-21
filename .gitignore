@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tsbuildinfo
+.DS_Store

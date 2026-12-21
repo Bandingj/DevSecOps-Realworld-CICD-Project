@@ -15,19 +15,7 @@ sudo systemctl enable artifactory.service
 sudo systemctl start artifactory.service
 sudo systemctl status artifactory.service
 
-### Access JFrog Repository Manager
-1. Copy the External/Public IP and past on the browser with column 8081 or 8082
-
-2. Default Username and Password
-- Username: `admin`
-- Password: `password`
-
-3. Change the your password to for example
-- Make sure you're compliant based on the JFrog RM Default Password Policy
-- New Password: `Admin@12345`
-
-
-
+# Configure access and credentials on your own Artifactory instance.
 
 ### Install on Debian
 # To determine your distribution, run lsb_release -c or cat /etc/os-release
@@ -35,11 +23,3 @@ sudo systemctl status artifactory.service
 wget -qO - https://releases.jfrog.io/artifactory/api/gpg/key/public | sudo apt-key add -;
 echo "deb https://releases.jfrog.io/artifactory/artifactory-debs {distribution} main" | sudo tee -a /etc/apt/sources.list;
 sudo apt-get update && sudo apt-get install jfrog-artifactory-oss
-
-
-## Downloading Artifacts from JFrog Using REAT API:GET
-## THIS ONE <<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>
-curl -u admin:Admin@12345 -XGET "http://34.68.141.102:8082/artifactory/gradle-javawebapp-local-repo/gradle-war/1.1/gradle-war-1.1.war" --output gradle-war-1.1.war -T ~/Downloads/jfrog
-
-## Downloading Artifacts from JFrog Using REAT API:GET With Encrypted Password
-curl -u admin:"sacavcdavasdvsdfvfsvs" -XGET "http://34.68.141.102:8082/artifactory/gradle-javawebapp-local-repo/gradle-war/1.1/gradle-war-1.1.war" --output gradle-war-1.1.war -T ~/Downloads/jfrog
